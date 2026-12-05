@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>MarketHub World</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">🌍 MarketHub <span>World</span></div><p>Buy and sell with the world.</p></header>
+<main>
+<section class="hero"><h1>Discover. Buy. Sell.</h1><p>A marketplace connecting buyers and sellers around the world.</p></section>
+<section class="filters">
+<input id="search" placeholder="Search products..." aria-label="Search products">
+<select id="country"><option value="">All countries</option><option>Zimbabwe</option><option>South Africa</option><option>United Kingdom</option><option>United States</option><option>Nigeria</option><option>Kenya</option></select>
+<select id="category"><option value="">All categories</option><option>Electronics</option><option>Fashion</option><option>Home</option><option>Vehicles</option><option>Services</option><option>Other</option></select>
+</section>
+<section><h2>Featured listings</h2><div id="listings" class="cards"></div></section>
+<section class="panel"><h2>List a product</h2>
+<form id="listingForm">
+<input id="title" required placeholder="Product name">
+<input id="price" required placeholder="Price (e.g. 25)">
+<select id="currency"><option>USD</option><option>ZiG</option><option>ZAR</option><option>GBP</option><option>EUR</option><option>NGN</option><option>KES</option></select>
+<select id="newCategory"><option>Electronics</option><option>Fashion</option><option>Home</option><option>Vehicles</option><option>Services</option><option>Other</option></select>
+<input id="city" placeholder="City">
+<select id="newCountry"><option>Zimbabwe</option><option>South Africa</option><option>United Kingdom</option><option>United States</option><option>Nigeria</option><option>Kenya</option></select>
+<input id="whatsapp" placeholder="WhatsApp number with country code (e.g. 263...)">
+<button type="submit">Publish listing</button>
+</form><small>Prototype only: listings are saved on this device, not shared online.</small>
+</section>
+<section class="panel"><h2>Advertise with us</h2><p>Interested in promoting your business on MarketHub World?</p>
+<form id="adForm"><input id="business" required placeholder="Business name"><input id="email" type="email" required placeholder="Email address"><textarea id="adMessage" placeholder="Tell us about your advert"></textarea><button>Send enquiry</button></form>
+</section>
+<footer>MarketHub World · Prototype · Stay safe when buying and selling.</footer>
+</main><script src="app.js"></script>
+</body></html>
