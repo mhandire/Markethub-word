@@ -1,0 +1,30 @@
+
+name: Extract MarketHub World
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Extract project ZIP
+        run: |
+          mkdir -p /tmp/mhw
+          unzip -q MarketHubWorld_Android_Web_Starter.zip -d /tmp/mhw
+          cp -R /tmp/mhw/MarketHubWorld_Android_Web_Starter/. .
+          rm MarketHubWorld_Android_Web_Starter.zip
+
+      - name: Save extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Add MarketHub World project files"
+          git push
