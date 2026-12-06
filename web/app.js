@@ -184,3 +184,30 @@ document.getElementById("adForm").addEventListener("submit", function(event) {
 
 // Load saved products
 renderListings();
+
+const SUPABASE_URL = "https://zrcicapmnqglgdrhreac.supabase.co";
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+async function testSupabaseConnection() {
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/products?select=*`,
+      {
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    alert("MarketHub World connected successfully!");
+  } catch (error) {
+    alert("Connection failed: " + error.message);
+  }
+}
+
+testSupabaseConnection();
